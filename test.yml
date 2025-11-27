@@ -1,0 +1,24 @@
+280  ansible-galaxy 
+  281  ansible-galaxy  role
+  282  ansible-galaxy  role -h
+  283  ansible-galaxy  role init web
+  284  tree ./web/
+  285  ansible-galaxy  role init db
+  286  ansible-galaxy  role init lobapp1
+  287  cd ..
+  288  ansible-galaxy roles list
+  289  ansible-galaxy role list
+  290  ansible-play
+  291  ansible-playbook ./12.roles-web.yml
+  292  ansible-galaxy role install buluma.httpd
+  293  ansible-galaxy role list
+  
+  [student@master prod]$ cat ./12.roles-web.yml
+- name: use roles to deploy app
+  hosts: web
+  vars:
+    pkg: nginx
+    appservice: nginx
+    fport: 80
+  roles:
+    - web

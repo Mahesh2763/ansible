@@ -1,0 +1,11 @@
+#create diskfree report save in /tmp/diskreport.txt on allservers group
+#use shell module "df -h > /tmp/diskreport.txt"
+#get the content using "cat /tmp/diskreport.txt"
+- name: create diskfree report
+  hosts: allservers
+  tasks:
+    - name: get the diskfree report
+      shell: "df -h > /tmp/diskreport.txt"
+    - name: execute the command
+      command: cat /tmp/diskreport.txt
+      

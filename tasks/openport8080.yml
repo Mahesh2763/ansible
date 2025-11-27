@@ -1,0 +1,6 @@
+    #LAB: open port 8080 on all systems using import task
+    import tasks:
+      - name:  open port 8080
+        task:
+          - service: httpd
+          

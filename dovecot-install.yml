@@ -1,0 +1,23 @@
+#install dovecot if  "ansible_memtotal_mb" more than 4GB RAM
+#current gathered fact:     ansible_memtotal_mb  3655
+
+- name: install and configure dovecot web server if ansible_memtotal_mb is more than 4 4GB
+  hosts: webservers
+  tasks:
+    - name: install dovecot app
+      package:
+        name: dovecot
+        state: latest
+      when: ansible_memtotal_mb == 4096
+    - name: install apache in red hat family OSes
+      dnf:
+        name: httpd
+        state: latest
+      when: ansible_os_family == "Redhat"
+    - name: install nginx in debian family
+      apt:
+        name: nginx
+        state: latest
+      when: ansible_os_family == "debian"
+
+
